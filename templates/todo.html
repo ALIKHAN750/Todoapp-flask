@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>{{ username }}'s Todo List</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+<div class="container">
+    <h1>{{ username }}'s Todo App</h1>
+    <a href="/logout" class="logout-btn">Logout</a>
+
+    <form action="/todo" method="POST" class="task-form">
+        <input type="text" name="task" placeholder="Add a new task..." required>
+        <button type="submit"><i class="fa-solid fa-plus"></i></button>
+    </form>
+
+    <div class="task-box">
+        {% if tasks %}
+            {% for task in tasks %}
+            <div class="task-item {% if task.done %}done{% endif %}">
+                <span>{{ task.text }}</span>
+                <div class="actions">
+                    {% if not task.done %}
+                    <a href="/complete/{{ loop.index0 }}" class="complete"><i class="fa-solid fa-check"></i></a>
+                    {% endif %}
+                    <a href="/delete/{{ loop.index0 }}" class="delete"><i class="fa-solid fa-trash"></i></a>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <p class="empty">No tasks yet. Add one!</p>
+        {% endif %}
+    </div>
+</div>
+</body>
+</html>

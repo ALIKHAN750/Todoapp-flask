@@ -1,0 +1,136 @@
+body {
+    font-family: "Poppins", sans-serif;
+    background: linear-gradient(145deg, #b3b5b8, #cac7c7);
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+
+
+.login-container, .container {
+    width: 430px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 20px;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: inset 0 8px 30px rgba(0,0,0,0.2);
+    color: black;
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 25px;
+}
+
+.login-form, .task-form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.login-form input, .task-form input {
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    outline: none;
+    font-size: 15px;
+    background: rgba(255,255,255,0.25);
+    color: black;
+}
+
+.login-form input::placeholder, .task-form input::placeholder {
+    color: black;
+}
+
+.login-form button, .task-form button {
+    padding: 12px;
+    border: none;
+    border-radius: 12px;
+    background: #00e676;
+    color: black;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.login-form button:hover, .task-form button:hover {
+    background: #00c960;
+}
+
+.register-text {
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.register-text a {
+    color: black;
+    text-decoration: none;
+}
+
+.register-text a:hover {
+    text-decoration: underline;
+}
+
+.error {
+    color: black;
+    margin-bottom: 15px;
+}
+
+/* Todo list */
+.task-box {
+    margin-top: 25px;
+}
+
+.task-item {
+    background: rgba(255,255,255,0.18);
+    padding: 12px 18px;
+    border-radius: 15px;
+    margin-bottom: 13px;
+    color: black;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    transition: 0.3s;
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.task-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+}
+
+.task-item.done {
+    background: rgba(0, 255, 0, 0.25);
+    text-decoration: line-through;
+    opacity: 0.8;
+}
+
+.actions a {
+    margin-left: 12px;
+    font-size: 20px;
+    transition: 0.3s;
+}
+
+.actions .complete { color: #00ff99; }
+.actions .delete { color: #ff5757; }
+
+.actions a:hover { transform: scale(1.2); }
+
+.empty { text-align: center; color: black; margin-top: 20px; }
+
+.logout-btn {
+    color: black;
+    background: rgba(255,255,255,0.2);
+    padding: 8px 15px;
+    border-radius: 12px;
+    margin-left: 20px;
+    text-decoration: none;
+    float: right;
+    margin-bottom: 15px;
+}
+
+.logout-btn:hover { background: rgba(255,255,255,0.3); }
